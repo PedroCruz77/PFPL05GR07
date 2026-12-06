@@ -1,65 +1,82 @@
-# Sistema de Gestao de Biblioteca — Fase 1
+# Sistema de Gestão de Biblioteca
 
-Projeto semestral da unidade curricular de Programacao Funcional, desenvolvido em Haskell.
+Programação Funcional — Turma PL5 — Grupo 7
 
-## Objetivo
+- Pedro Cruz — al2024146634
+- Hugo Mota — al2024144210
 
-Modelar livros, utilizadores e requisicoes e implementar o nucleo funcional inicial de uma biblioteca. Nesta fase e possivel listar, pesquisar e consultar livros, identificar utilizadores e verificar se uma requisicao seria permitida. O registo e a devolucao de livros serao desenvolvidos nas fases seguintes.
+## Fase 1 — Modelação e núcleo funcional
 
-## Requisitos
+Modelação de livros, utilizadores e requisições, pesquisas por identificador, título e autor, contagem de livros, disponibilidade e consulta de requisições.
 
-- GHC (compilador Haskell)
-- Git para o controlo de versoes
+## Fase 2 — Lógica funcional e interface interativa
 
-## Execucao
+O menu inicial permite registar uma conta, iniciar sessão ou sair. O mesmo login é utilizado por administradores e leitores; o perfil determina o menu apresentado.
 
-A partir da raiz do projeto:
+### Administrador
 
-```bash
+- Listar, adicionar, editar e remover livros.
+- Listar leitores registados, editar o seu nome e remover contas.
+- Consultar todas as requisições e as estatísticas.
+- Não regista contas de leitores.
+
+### Leitor
+
+- Registar autonomamente uma conta com nome, username e palavra-passe.
+- Consultar o catálogo, pesquisar por título ou autor e listar livros disponíveis.
+- Requisitar e devolver livros e consultar o próprio histórico.
+
+### Regras de negócio
+
+- O username `admin` está reservado; novas contas têm sempre o perfil Leitor.
+- As operações administrativas exigem uma sessão de administrador válida.
+- A conta do administrador está protegida contra edição e remoção.
+- Livros e leitores com requisições ativas não podem ser removidos.
+- Apenas o leitor responsável pode devolver um livro requisitado.
+- Identificadores presentes no histórico não são reutilizados.
+- As listagens de leitores não mostram palavras-passe.
+
+## Executar
+
+Na pasta principal do projeto, com GHC instalado:
+
+```powershell
 runghc -isrc app/Main.hs
 ```
 
-Em alternativa, compilar e executar:
+Contas fictícias de exemplo:
 
-```bash
-ghc -isrc -outputdir build -o biblioteca app/Main.hs
-./biblioteca
-```
+| Perfil | Username | Palavra-passe |
+| --- | --- | --- |
+| Administrador | admin | Admin123 |
+| Leitor | ana | Ana123 |
+| Leitor | pedro | Pedro123 |
+
+A opção `0` fecha a aplicação em qualquer menu principal. Nos menus autenticados, `L` termina a sessão e regressa ao menu inicial, mantendo o estado em memória.
 
 ## Testes
 
-```bash
+```powershell
 runghc -isrc test/Tests.hs
 ```
 
-## Organizacao
+O ficheiro contém 48 verificações, incluindo as 11 da Fase 1. Abrange casos normais, limites e erros de autenticação, registo, permissões, gestão, requisições e estatísticas. A execução da versão final deve ser confirmada localmente.
 
-- `src/Model.hs`: tipos e aliases do dominio.
-- `src/Domain.hs`: funcoes puras de pesquisa, filtragem e validacao.
-- `src/SampleData.hs`: dados de exemplo.
-- `app/Main.hs`: demonstracao textual da fase 1.
-- `test/Tests.hs`: testes basicos e casos limite.
+## Conceitos de programação funcional
 
-## Conceitos de Programacao Funcional
+Tipos algébricos, records, funções puras, recursão, pattern matching, guards, funções de ordem superior, `map`, `filter`, `foldl'`, composição, `Maybe` e `Either`. A lógica do domínio está separada das operações de IO.
 
-- Tipos algebricos com `data` e records.
-- Pattern matching e guards.
-- Recursao explicita em `procurarLivro`, `procurarUtilizador` e `contarLivros`.
-- Funcoes puras e assinaturas de tipos.
-- Uso de `Maybe` para pesquisa sem resultados.
-- Uso de `filter`, `map` e composicao funcional.
-- Separacao entre a logica pura e o `IO` da demonstracao.
+## Estrutura
 
-## Limites da Fase 1
+- `src/Model.hs` — tipos de dados e credenciais de exemplo.
+- `src/Domain.hs` — regras de negócio, autenticação e sessões.
+- `src/SampleData.hs` — estado inicial.
+- `app/Main.hs` — menus interativos e IO.
+- `test/Tests.hs` — testes.
+- `relatorioPF.pdf` — relatório do projeto.
 
-A aplicacao apresenta uma demonstracao com dados fixos. Nao existe ainda menu interativo, persistencia em ficheiros nem alteracao efetiva de requisicoes. Estes elementos estao previstos para as fases 2 e 3.
+## Limitações e Fase 3
 
-## Git
+Os dados permanecem em memória durante a execução, incluindo após logout, mas perdem-se ao fechar a aplicação. A persistência em ficheiros fica para a Fase 3. As credenciais são académicas, públicas e guardadas em texto simples; o terminal pode mostrar a palavra-passe introduzida. Não utilizar credenciais reais. A melhoria da segurança e da interface fica para desenvolvimento posterior.
 
-Iniciar o repositorio e registar a primeira versao:
-
-```bash
-git init
-git add .
-git commit -m "Fase 1: modelacao e nucleo funcional da biblioteca"
-```
+Repositório: https://github.com/PedroCruz77/PFPL05GR07
