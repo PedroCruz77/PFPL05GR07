@@ -12,10 +12,14 @@ livrosExemplo =
 
 utilizadoresExemplo :: Utilizadores
 utilizadoresExemplo =
-  [ Utilizador 1 "Ana Silva"
-  , Utilizador 2 "Pedro Costa"
+  [ Utilizador 1 "Ana Silva" "ana" "Ana123" Leitor
+  , Utilizador 2 "Pedro Costa" "pedro" "Pedro123" Leitor
+  , Utilizador 3 "Admin" adminUsername adminPassword Administrador
   ]
 
 requisicoesExemplo :: Requisicoes
 requisicoesExemplo =
   [ Requisicao 1 2 1 True ]
+
+estadoExemplo :: Estado
+estadoExemplo = Estado livrosExemplo utilizadoresExemplo requisicoesExemplo
